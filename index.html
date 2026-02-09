@@ -1,0 +1,2042 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anandh Kumar R - Physics Educator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FAFAF8;
+      color: #1A1A1A;
+      position: relative;
+    }
+
+    .app-wrapper {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    /* Physics Icons Overlay - On top of everything */
+    .subject-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .subject-icon-overlay {
+      position: absolute;
+      font-size: 2.5rem;
+      opacity: 0.1;
+      animation: physicsFloat 8s ease-in-out infinite;
+      z-index: 9999;
+      filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.5));
+      transition: all 0.5s ease;
+    }
+
+    .subject-icon-overlay:hover {
+      opacity: 0.3;
+      transform: scale(1.3);
+      filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8));
+    }
+
+    @keyframes physicsFloat {
+      0%, 100% { 
+        transform: translate(0, 0) rotate(0deg) scale(1); 
+        opacity: 0.1;
+      }
+      25% { 
+        transform: translate(30px, -30px) rotate(90deg) scale(1.2); 
+        opacity: 0.2;
+      }
+      50% { 
+        transform: translate(0, -50px) rotate(180deg) scale(1); 
+        opacity: 0.1;
+      }
+      75% { 
+        transform: translate(-30px, -30px) rotate(270deg) scale(0.9); 
+        opacity: 0.2;
+      }
+    }
+
+    /* Typography System */
+    .font-display {
+      font-family: 'Playfair Display', serif;
+      letter-spacing: -0.5px;
+    }
+
+    h1 { font-size: 3.5rem; font-weight: 700; line-height: 1.1; }
+    h2 { font-size: 2.5rem; font-weight: 700; line-height: 1.2; }
+    h3 { font-size: 1.5rem; font-weight: 600; }
+    p { font-size: 1rem; line-height: 1.6; }
+    .text-sm { font-size: 0.875rem; }
+    .text-xs { font-size: 0.75rem; }
+
+    /* Modern Nav - FIXED VERSION */
+    .navbar {
+      backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10000;
+      transition: all 0.3s ease;
+      /* Always visible by default */
+      transform: translateY(0);
+    }
+
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.25rem;
+      background: linear-gradient(135deg, #1F2937 0%, #374151 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      position: relative;
+      text-decoration: none;
+      color: #4B5563;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #1F2937;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .cta-button {
+      background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+    }
+
+    .secondary-button {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .secondary-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      z-index: 9999;
+      transform: translateY(-20px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-menu.active {
+      display: block;
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .mobile-nav-link {
+      padding: 0.75rem 0;
+      font-weight: 500;
+      color: #1F2937;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-nav-link:hover {
+      color: #3B82F6;
+      transform: translateX(5px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: #1F2937;
+      padding: 0.5rem;
+      z-index: 10001;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #1F2937 100%);
+      color: white;
+      padding: 8rem 2rem 4rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 25s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(30px); }
+    }
+
+    .hero-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero-text h1 {
+      color: white;
+      margin-bottom: 1.5rem;
+      animation: slideInLeft 0.8s ease;
+    }
+
+    .hero-text p {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.125rem;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+      animation: slideInLeft 0.8s ease 0.2s backwards;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .stat-item {
+      animation: slideInLeft 0.8s ease 0.4s backwards;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2.5rem;
+      animation: slideInRight 0.8s ease;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .profile-image {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 4px solid rgba(59, 130, 246, 0.3);
+      margin: 0 auto 2rem auto;
+      display: block;
+      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+      padding: 5px;
+    }
+
+    .info-badge {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid #3B82F6;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .info-badge:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateX(5px);
+    }
+
+    .info-badge-icon {
+      font-size: 1.5rem;
+    }
+
+    .info-badge-text p:first-child {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 0.25rem;
+    }
+
+    .info-badge-text p:last-child {
+      color: white;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Section Spacing */
+    section {
+      padding: 5rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* About Section */
+    .about-section {
+      background: #FFF8F0;
+      color: #1A1A1A;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #D97706;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin: 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .about-content p {
+      color: #4B5563;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+      text-align: justify;
+      font-size: 1.1rem;
+    }
+
+    .features-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(217, 119, 6, 0.08);
+      border-top: 4px solid #D97706;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(217, 119, 6, 0.15);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .feature-card h4 {
+      margin: 1rem 0 0.5rem 0;
+      color: #1F2937;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .feature-card p {
+      color: #6B7280;
+      font-size: 0.95rem;
+      margin: 0;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* Subjects Section */
+    .subjects-section {
+      background: linear-gradient(135deg, #F0FDF4 0%, #DBEAFE 100%);
+      color: #1A1A1A;
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .subject-card {
+      background: white;
+      padding: 2.5rem 2rem;
+      border-radius: 16px;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-10px);
+      border-color: #10B981;
+      box-shadow: 0 15px 40px rgba(16, 185, 129, 0.15);
+    }
+
+    .subject-icon {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+    }
+
+    .subject-card h3 {
+      color: #1F2937;
+      margin-bottom: 1rem;
+    }
+
+    .subject-card p {
+      color: #6B7280;
+      font-size: 0.95rem;
+    }
+
+    .boards-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      background: white;
+      padding: 3rem;
+      border-radius: 20px;
+    }
+
+    .board-badge {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 16px;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .board-badge:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+    }
+
+    .board-badge h4 {
+      margin: 0 0 0.5rem 0;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .board-badge p {
+      margin: 0;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    /* Experience Section */
+    .experience-section {
+      background: #F3E8FF;
+      color: #1A1A1A;
+    }
+
+    .timeline {
+      position: relative;
+      padding: 2rem 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(180deg, #8B5CF6 0%, #EC4899 100%);
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      margin-bottom: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      position: relative;
+    }
+
+    .timeline-item:nth-child(even) {
+      direction: rtl;
+    }
+
+    .timeline-item:nth-child(even) > div {
+      direction: ltr;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      top: 2rem;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 20px;
+      background: white;
+      border: 4px solid #8B5CF6;
+      border-radius: 50%;
+      z-index: 10;
+    }
+
+    .timeline-content {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(139, 92, 246, 0.2);
+    }
+
+    .timeline-period {
+      display: inline-block;
+      background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .timeline-content h3 {
+      color: #1F2937;
+      margin: 0.5rem 0 0.25rem 0;
+    }
+
+    .timeline-company {
+      color: #8B5CF6;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .timeline-description {
+      color: #6B7280;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 768px) {
+      .timeline::before {
+        left: 0;
+      }
+
+      .timeline-item,
+      .timeline-item:nth-child(even) {
+        grid-template-columns: 1fr;
+        direction: ltr;
+      }
+
+      .timeline-item:nth-child(even) > div {
+        direction: ltr;
+      }
+
+      .timeline-dot {
+        left: 0;
+      }
+
+      .subject-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .boards-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      h1 { font-size: 2.5rem; }
+      h2 { font-size: 1.75rem; }
+    }
+
+    /* Education Section */
+    .education-section {
+      background: linear-gradient(135deg, #E0F2FE 0%, #DBEAFE 50%, #BAE6FD 100%);
+      color: #1A1A1A;
+    }
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .education-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      border-left: 5px solid #0EA5E9;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .education-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -50px;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.1), transparent);
+      border-radius: 50%;
+    }
+
+    .education-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 40px rgba(6, 182, 212, 0.2);
+    }
+
+    .education-header {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .degree-icon {
+      font-size: 2.5rem;
+      flex-shrink: 0;
+    }
+
+    .education-header h3 {
+      color: #0F172A;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .institution {
+      color: #0EA5E9;
+      font-weight: 600;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .period {
+      display: inline-block;
+      background: linear-gradient(135deg, #BAE6FD, #DBEAFE);
+      color: #0C4A6E;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .description {
+      color: #475569;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .highlight-tag {
+      background: #ECFDF5;
+      color: #047857;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid #A7F3D0;
+    }
+
+    /* Skills Section */
+    .skills-section {
+      background: linear-gradient(135deg, #F3E8FF 0%, #EDE9FE 50%, #E9D5FF 100%);
+      color: #1A1A1A;
+    }
+
+    .skills-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .skills-column {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .skills-column-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #4C1D95;
+      margin: 0;
+      padding-bottom: 1rem;
+      border-bottom: 3px solid #A78BFA;
+    }
+
+    /* Technical Skills */
+    .skill-item {
+      background: white;
+      padding: 1.75rem;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(147, 51, 234, 0.1);
+      transition: all 0.3s ease;
+      border-left: 4px solid #8B5CF6;
+    }
+
+    .skill-item:hover {
+      transform: translateX(8px);
+      box-shadow: 0 8px 24px rgba(147, 51, 234, 0.2);
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .skill-header h4 {
+      color: #2D1B69;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .skill-level {
+      background: linear-gradient(135deg, #8B5CF6, #A78BFA);
+      color: white;
+      padding: 0.4rem 0.9rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .skill-bar {
+      height: 8px;
+      background: #E9D5FF;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .skill-progress {
+      height: 100%;
+      background: linear-gradient(90deg, #8B5CF6, #C084FC);
+      border-radius: 10px;
+      transition: width 0.8s ease;
+    }
+
+    .skill-description {
+      color: #6B7280;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Soft Skills */
+    .soft-skill-item {
+      background: white;
+      padding: 2rem;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(59, 130, 246, 0.1);
+      transition: all 0.3s ease;
+      border-top: 4px solid #3B82F6;
+    }
+
+    .soft-skill-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.2);
+    }
+
+    .soft-skill-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .soft-skill-icon {
+      font-size: 1.75rem;
+      background: linear-gradient(135deg, #DBEAFE, #E0F2FE);
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .soft-skill-header h4 {
+      color: #0F172A;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .soft-skill-item p {
+      color: #475569;
+      line-height: 1.6;
+      margin: 1rem 0 0 0;
+      font-size: 0.95rem;
+    }
+
+    .skill-dots {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #E5E7EB;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background: linear-gradient(135deg, #FEF3E2 0%, #FFE4CC 100%);
+      color: #1A1A1A;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 16px;
+      border-left: 4px solid #F59E0B;
+      transition: all 0.3s ease;
+    }
+
+    .contact-item:hover {
+      transform: translateX(10px);
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.15);
+    }
+
+    .contact-label {
+      font-size: 0.85rem;
+      color: #6B7280;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-value {
+      color: #1F2937;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .contact-form {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(245, 158, 11, 0.1);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+      color: #1F2937;
+      font-size: 0.95rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid #E5E7EB;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #F59E0B;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      color: white;
+      padding: 1.25rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+    }
+
+    .success-message {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 16px;
+      text-align: center;
+      display: none;
+    }
+
+    .success-message.show {
+      display: block;
+      animation: slideInUp 0.5s ease;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Footer */
+    footer {
+      background: #1F2937;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      section {
+        padding: 3rem 1.5rem;
+      }
+
+      .education-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-wrapper {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .subject-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .boards-container {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 2rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline::before {
+        left: 0;
+      }
+
+      .timeline-item,
+      .timeline-item:nth-child(even) {
+        grid-template-columns: 1fr;
+        direction: ltr;
+      }
+
+      .timeline-item:nth-child(even) > div {
+        direction: ltr;
+      }
+
+      .timeline-dot {
+        left: 0;
+      }
+
+      h1 { font-size: 2.5rem; }
+      h2 { font-size: 1.75rem; }
+      
+      .subject-icon-overlay {
+        font-size: 2rem;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-section {
+        padding: 6rem 1rem 3rem;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .boards-container {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-menu {
+        top: 65px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="app-wrapper">
+   <!-- Physics Icons Overlay - On top of everything -->
+   <div class="subject-overlay" id="subject-overlay">
+     <!-- Icons will be generated by JavaScript -->
+   </div>
+   
+   <!-- Modern Navigation -->
+   <nav class="navbar">
+    <div class="navbar-container">
+     <div class="logo" onclick="scrollToSection('home')"><span>📚</span> <span id="nav-name">AnandhKumar R</span>
+     </div>
+     <div class="nav-links">
+     <a class="nav-link" href="#home">Home</a>
+<a class="nav-link" href="#about">About</a>
+<a class="nav-link" href="#subjects">Subjects</a>
+<a class="nav-link" href="#education">Education</a>
+<a class="nav-link" href="#experience">Experience</a>
+<a class="nav-link" href="#skills">Skills</a>
+<a class="nav-link" href="#contact">Contact</a>
+     </div>
+     <a href="#contact" class="cta-button">Hire Me</a>
+     <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+    </div>
+   </nav>
+
+   <!-- Mobile Menu -->
+   <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-nav-links">
+      <a class="nav-link" href="#home" onclick="toggleMobileMenu()">Home</a>
+<a class="nav-link" href="#about" onclick="toggleMobileMenu()">About</a>
+<a class="nav-link" href="#subjects" onclick="toggleMobileMenu()">Subjects</a>
+<a class="nav-link" href="#education" onclick="toggleMobileMenu()">Education</a>
+<a class="nav-link" href="#experience" onclick="toggleMobileMenu()">Experience</a>
+<a class="nav-link" href="#skills" onclick="toggleMobileMenu()">Skills</a>
+<a class="nav-link" href="#contact" onclick="toggleMobileMenu()">Contact</a>
+      <a href="#contact" class="cta-button" onclick="toggleMobileMenu()" style="width: 100%; margin-top: 1rem;">
+  Hire Me
+</a>
+    </div>
+   </div>
+   
+   <!-- Hero Section -->
+   <section id="home" class="hero-section">
+    <div class="hero-content">
+     <div class="hero-text">
+      <h1 class="font-display" id="hero-name">Anandh Kumar R</h1>
+      <p id="hero-title">M.Sc Physics, B.Sc Physics, B.Ed, TRB Qualified</p>
+      <p id="hero-tagline">Passionate Physics educator with strong academic background and research experience. Proficient in using modern teaching tools including MATLAB for scientific demonstrations. Dedicated to making complex physics concepts accessible through research-based teaching methodologies.</p>
+      <div class="hero-buttons">
+         <a href="#contact" class="cta-button" onclick="toggleMobileMenu()">
+  Hire Me
+</a>
+        <a href="#resume-pdf" class="secondary-button" id="view-resume-btn">View Resume</a>
+      </div>
+      <div class="hero-stats">
+       <div class="stat-item">
+        <div class="stat-number">
+         100+
+        </div>
+        <div class="stat-label">
+         Students Taught
+        </div>
+       </div>
+       <div class="stat-item">
+        <div class="stat-number">
+         95%
+        </div>
+        <div class="stat-label">
+         Satisfaction Rate
+        </div>
+       </div>
+       <div class="stat-item">
+        <div class="stat-number">
+         TRB
+        </div>
+        <div class="stat-label">
+         Qualified 2025
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="hero-card">
+      <img src="Profileimage.png" alt="Anandh Kumar R - Physics Educator" class="profile-image" onerror="this.style.display='none'; this.parentNode.innerHTML='<div style=\'font-size: 5rem; margin-bottom: 1.5rem;\'>👨‍🏫</div>'">
+      <h3 style="color: white; margin-top: 0;">Teaching Excellence</h3>
+      <div class="info-badge">
+       <div class="info-badge-icon">
+        📍
+       </div>
+       <div class="info-badge-text">
+        <p>Location</p>
+        <p id="location-info">Chennai, Tamil Nadu</p>
+       </div>
+      </div>
+      <div class="info-badge">
+       <div class="info-badge-icon">
+        📚
+       </div>
+       <div class="info-badge-text">
+        <p>Boards</p>
+        <p id="boards-offered">CBSE • State Board • ICSE</p>
+       </div>
+      </div>
+      <div class="info-badge">
+       <div class="info-badge-icon">
+        🎓
+       </div>
+       <div class="info-badge-text">
+        <p>Classes</p>
+        <p>Classes 6-12 • NEET/JEE Foundation</p>
+       </div>
+      </div>
+      <div class="info-badge" style="border-left-color: #10B981;">
+       <div class="info-badge-icon">
+        ✅
+       </div>
+       <div class="info-badge-text">
+        <p>Mode</p>
+        <p>Online • Home Tuition • Hybrid</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   
+   <!-- About Section -->
+   <section id="about" class="about-section">
+    <div class="section-container">
+     <div class="section-header">
+      <p class="section-subtitle">Who I Am</p>
+      <h2 class="section-title font-display">Professional Profile</h2>
+     </div>
+     <div class="about-grid">
+      <div class="about-content">
+       <p id="about-text">As an educator with strong research background and passion for Physics, I believe in making science accessible and exciting for every student. My approach combines academic rigor with innovative teaching methods, ensuring that students not only understand concepts but also develop a genuine interest in the subject. With my TRB qualification and M.Sc in Physics, I bring both theoretical knowledge and practical teaching experience to create an effective learning environment. I specialize in simplifying complex physics concepts through research-based teaching methodologies, using analogies and real-world applications to enhance student comprehension. My teaching philosophy centers on creating personalized learning experiences that cater to individual student needs while maintaining high academic standards.</p>
+       
+       <div class="features-row">
+        <div class="feature-card">
+         <div class="feature-icon">🏆</div>
+         <h4>TRB Qualified Educator</h4>
+         <p>Teachers Recruitment Board Examination Qualified 2025 with specialization in Physics content knowledge and teaching aptitude.</p>
+        </div>
+        <div class="feature-card">
+         <div class="feature-icon">🔬</div>
+         <h4>Research-Based Teaching</h4>
+         <p>M.Sc in Physics with Thin Film Research Specialization, integrating academic research experience with practical teaching for effective concept delivery.</p>
+        </div>
+        <div class="feature-card">
+         <div class="feature-icon">💻</div>
+         <h4>Modern Teaching Tools</h4>
+         <p>MATLAB Certified for Scientific Demonstrations, proficient in creating interactive physics simulations and using digital tools for enhanced learning.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   
+   <!-- Subjects Section -->
+   <section id="subjects" class="subjects-section">
+    <div class="section-container">
+     <div class="section-header">
+      <p class="section-subtitle">What I Teach</p>
+      <h2 class="section-title font-display">Subjects & Expertise</h2>
+     </div>
+     <div class="subject-grid">
+      <div class="subject-card">
+       <div class="subject-icon">
+        🔬
+       </div>
+       <h3>Physics</h3>
+       <p>Mechanics, Optics, Waves, Electricity, Modern Physics, Quantum Mechanics</p>
+      </div>
+      <div class="subject-card">
+       <div class="subject-icon">
+        🧮
+       </div>
+       <h3>Mathematics</h3>
+       <p>Algebra, Calculus, Geometry, Trigonometry</p>
+      </div>
+      <div class="subject-card">
+       <div class="subject-icon">
+        📊
+       </div>
+       <h3>Science</h3>
+       <p>Comprehensive Science for Classes 6-10</p>
+      </div>
+     </div>
+     <div class="boards-container">
+      <div class="board-badge">
+       <h4>CBSE</h4>
+       <p>Central Board</p>
+      </div>
+      <div class="board-badge">
+       <h4>State Board</h4>
+       <p>Tamil Nadu Syllabus</p>
+      </div>
+      <div class="board-badge">
+       <h4>ICSE</h4>
+       <p>Indian Certificate</p>
+      </div>
+      <div class="board-badge">
+       <h4>NEET/JEE</h4>
+       <p>Foundation Preparation</p>
+      </div>
+     </div>
+    </div>
+   </section>
+   
+   <!-- Education Section -->
+   <section id="education" class="education-section">
+    <div class="section-container">
+     <div class="section-header">
+      <p class="section-subtitle">Academic Background</p>
+      <h2 class="section-title font-display">Education & Qualifications</h2>
+     </div>
+     <div class="education-grid">
+      <div class="education-card">
+       <div class="education-header">
+        <div class="degree-icon">
+         🎓
+        </div>
+        <div>
+         <h3>M.Sc Physics</h3>
+         <p class="institution">Bharathiar University</p>
+        </div>
+       </div>
+       <p class="period">2023 - 2025 (Completed)</p>
+       <p class="description">Specialization in Advanced Physics with focus on Materials Science. Research Area: Thin Film Technology and Characterization. Successfully completed with research on Preparation and Characterization of Pure and Nickel Sulphate Doped Strontium Sulfide Thin Films.</p>
+       <div class="highlights"><span class="highlight-tag">Materials Science</span> <span class="highlight-tag">Thin Films</span> <span class="highlight-tag">Research</span>
+       </div>
+      </div>
+      <div class="education-card">
+       <div class="education-header">
+        <div class="degree-icon">
+         📜
+        </div>
+        <div>
+         <h3>B.Ed</h3>
+         <p class="institution">Tamil Nadu Teachers Education University</p>
+        </div>
+       </div>
+       <p class="period">2021 - 2023</p>
+       <p class="description">Specialization in Physical Science. Completed with comprehensive teaching methodology training including modern teaching techniques and classroom management strategies.</p>
+       <div class="highlights"><span class="highlight-tag">Physical Science</span> <span class="highlight-tag">Teaching Methods</span> <span class="highlight-tag">Completed</span>
+       </div>
+      </div>
+      <div class="education-card">
+       <div class="education-header">
+        <div class="degree-icon">
+         📚
+        </div>
+        <div>
+         <h3>B.Sc Physics</h3>
+         <p class="institution">Bharathidasan University</p>
+        </div>
+       </div>
+       <p class="period">2018 - 2021</p>
+       <p class="description">Outstanding (O Grade). First Class with distinction. Project: Books Review of Biosensors. Developed strong foundation in physics principles and research methodology.</p>
+       <div class="highlights"><span class="highlight-tag">Outstanding Grade</span> <span class="highlight-tag">Distinction</span> <span class="highlight-tag">Biosensors</span>
+       </div>
+      </div>
+      <div class="education-card">
+       <div class="education-header">
+        <div class="degree-icon">
+         🏆
+        </div>
+        <div>
+         <h3>TRB Qualified</h3>
+         <p class="institution">Teachers Recruitment Board</p>
+        </div>
+       </div>
+       <p class="period">2025</p>
+       <p class="description">Qualified Teachers Recruitment Board Examination with specialization in Physics content knowledge and teaching aptitude. Recognized as a certified educator in Tamil Nadu.</p>
+       <div class="highlights"><span class="highlight-tag">TRB Qualified</span> <span class="highlight-tag">Physics Expert</span> <span class="highlight-tag">2025</span>
+       </div>
+      </div>
+      <div class="education-card">
+       <div class="education-header">
+        <div class="degree-icon">
+         💻
+        </div>
+        <div>
+         <h3>MATLAB Certification</h3>
+         <p class="institution">Scientific Computing</p>
+        </div>
+       </div>
+       <p class="period">2025</p>
+       <p class="description">Certified in scientific computing, data analysis, simulations for Physics education, and programming for scientific applications. Proficient in creating interactive physics demonstrations.</p>
+       <div class="highlights"><span class="highlight-tag">MATLAB</span> <span class="highlight-tag">Simulations</span> <span class="highlight-tag">Data Analysis</span>
+       </div>
+      </div>
+      <div class="education-card">
+       <div class="education-header">
+        <div class="degree-icon">
+         🎯
+        </div>
+        <div>
+         <h3>Training Program</h3>
+         <p class="institution">Anna Institute of Management</p>
+        </div>
+       </div>
+       <p class="period">2024</p>
+       <p class="description">Two-week intensive program focusing on modern teaching methodologies, educational technology integration, and effective classroom management techniques for enhanced student engagement.</p>
+       <div class="highlights"><span class="highlight-tag">AIM Training</span> <span class="highlight-tag">EdTech</span> <span class="highlight-tag">Methodologies</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   
+   <!-- Experience Section -->
+   <section id="experience" class="experience-section">
+    <div class="section-container">
+     <div class="section-header">
+      <p class="section-subtitle">My Journey</p>
+      <h2 class="section-title font-display">Teaching Experience</h2>
+     </div>
+     <div class="timeline">
+      <div class="timeline-item">
+       <div>
+        <div class="timeline-period">
+         2022 - Present
+        </div>
+        <div class="timeline-content">
+         <h3>Home Tutor – Physics & Mathematics</h3>
+         <div class="timeline-company">
+          👨‍🏫 Private Tutoring
+         </div>
+         <p class="timeline-description">Teaching Physics and Mathematics to school students (Classes 6-12). Specializing in NEET/JEE foundation preparation. Using digital tools and MATLAB for enhanced learning experiences. 100+ students taught with 95% satisfaction rate. Created personalized learning plans for individual student needs.</p>
+        </div>
+       </div>
+       <div class="timeline-dot"></div>
+      </div>
+      <div class="timeline-item">
+       <div>
+        <div class="timeline-period">
+         2023 - 2024
+        </div>
+        <div class="timeline-content">
+         <h3>Teaching Intern / Trainee Teacher</h3>
+         <div class="timeline-company">
+          🏫 MCC School
+         </div>
+         <p class="timeline-description">Handled Physics and Mathematics classes for 7 months. Prepared lesson plans and study materials. Monitored student performance and provided academic support. Implemented innovative teaching methodologies including research-based instructional strategies.</p>
+        </div>
+       </div>
+       <div class="timeline-dot"></div>
+      </div>
+      <div class="timeline-item">
+       <div>
+        <div class="timeline-period">
+         2023 (1 Month)
+        </div>
+        <div class="timeline-content">
+         <h3>Student Teacher – B.Ed Training</h3>
+         <div class="timeline-company">
+          🎓 Government Higher Secondary School, Kodambakkam
+         </div>
+         <p class="timeline-description">Taught Science and Mathematics classes under supervision. Assisted in lesson planning and classroom management. Conducted student assessments and activities. Gained practical teaching experience in diverse classroom settings.</p>
+        </div>
+       </div>
+       <div class="timeline-dot"></div>
+      </div>
+     </div>
+    </div>
+   </section>
+   
+   <!-- Skills Section -->
+   <section id="skills" class="skills-section">
+    <div class="section-container">
+     <div class="section-header">
+      <p class="section-subtitle">My Expertise</p>
+      <h2 class="section-title font-display">Skills & Competencies</h2>
+     </div>
+     <div class="skills-wrapper">
+      <div class="skills-column">
+       <h3 class="skills-column-title">Subject Specialization</h3>
+       <div class="skill-item">
+        <div class="skill-header">
+         <h4>Physics</h4><span class="skill-level">Expert</span>
+        </div>
+        <div class="skill-bar">
+         <div class="skill-progress" style="width: 98%;"></div>
+        </div>
+        <p class="skill-description">Mechanics, Optics, Waves, Electricity, Modern Physics, Quantum Mechanics, Thin Film Technology, Material Science with hands-on research experience.</p>
+       </div>
+       <div class="skill-item">
+        <div class="skill-header">
+         <h4>Mathematics</h4><span class="skill-level">Expert</span>
+        </div>
+        <div class="skill-bar">
+         <div class="skill-progress" style="width: 95%;"></div>
+        </div>
+        <p class="skill-description">Algebra, Calculus, Geometry, Trigonometry - Comprehensive teaching for Classes 6-12 with focus on problem-solving techniques and exam strategies.</p>
+       </div>
+       <div class="skill-item">
+        <div class="skill-header">
+         <h4>Exam Preparation</h4><span class="skill-level">Advanced</span>
+        </div>
+        <div class="skill-bar">
+         <div class="skill-progress" style="width: 96%;"></div>
+        </div>
+        <p class="skill-description">NEET/JEE Physics, Board Exam Strategies, Competitive Exam Coaching with proven track record of 95% student success rate.</p>
+       </div>
+       <div class="skill-item">
+        <div class="skill-header">
+         <h4>Research & Technical</h4><span class="skill-level">Advanced</span>
+        </div>
+        <div class="skill-bar">
+         <div class="skill-progress" style="width: 92%;"></div>
+        </div>
+        <p class="skill-description">Thin Film Technology, Material Science, XRD analysis, SEM, Optical characterization techniques with published research in reputed journals.</p>
+       <p>Manuscript ID: ot-2025-00222p</p></div>
+       <div class="skill-item">
+        <div class="skill-header">
+         <h4>Digital Teaching Tools</h4><span class="skill-level">Advanced</span>
+        </div>
+        <div class="skill-bar">
+         <div class="skill-progress" style="width: 90%;"></div>
+        </div>
+        <p class="skill-description">MATLAB Programming, Google Classroom, Digital Whiteboards, Online Platforms, Interactive simulations for physics concepts demonstration.</p>
+    </div>
+      </div>
+      <div class="skills-column">
+       <h3 class="skills-column-title">Teaching Competencies</h3>
+       <div class="soft-skill-item">
+        <div class="soft-skill-header">
+         <div class="soft-skill-icon">
+          🎯
+         </div>
+         <h4>Concept Simplification</h4>
+        </div>
+        <p>Breaking down complex physics concepts into understandable segments using research-based teaching methodologies, analogies, and real-world applications to enhance student comprehension.</p>
+        <div class="skill-dots"><span class="dot active"></span> <span class="dot active"></span> <span class="dot active"></span> <span class="dot active"></span> <span class="dot active"></span>
+        </div>
+       </div>
+       <div class="soft-skill-item">
+        <div class="soft-skill-header">
+         <div class="soft-skill-icon">
+          🤝
+         </div>
+         <h4>Student-Centric Approach</h4>
+        </div>
+        <p>Creating personalized learning plans for individual student needs with 95% student satisfaction rate. Adapting teaching methods to different learning styles and paces.</p>
+        <div class="skill-dots"><span class="dot active"></span> <span class="dot active"></span> <span class="dot active"></span> <span class="dot active"></span> <span class="dot active"></span>
+        </div>
+       </div>
+       <div class="soft-skill-item">
+        <div class="soft-skill-header">
+         <div class="soft-skill-icon">
+          💡
+         </div>
+         <h4>Research-Based Instruction</h4>
+        </div>
+        <p>Integrating academic research experience with practical teaching for effective concept delivery. Using evidence-based methods to enhance learning outcomes and student engagement.</p>
+        <div class="skill-dots"><span class="dot active"></span> <span class="dot active"></span> <span class="dot active"></span> <span class="dot active"></span> <span class="dot active"></span>
+        </div>
+       </div>
+       <div class="soft-skill-item">
+        <div class="soft-skill-header">
+         <div class="soft-skill-icon">
+          📊
+         </div>
+         <h4>Progress Tracking</h4>
+        </div>
+        <p>Monitoring student performance and providing academic support through regular assessments, detailed feedback, and progress reports to ensure continuous improvement.</p>
+        <div class="skill-dots"><span class="dot active"></span> <span class="dot active"></span> <span class="dot active"></span> <span class="dot active"></span> <span class="dot"></span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   
+   <!-- Contact Section -->
+   <section id="contact" class="contact-section">
+    <div class="section-container">
+     <div class="section-header">
+      <p class="section-subtitle">Get In Touch</p>
+      <h2 class="section-title font-display">Let's Connect</h2>
+     </div>
+     <div class="contact-grid">
+      <div class="contact-info">
+       <div class="contact-item">
+        <div class="contact-label">
+         📧 Email
+        </div>
+        <div class="contact-value" id="contact-email">
+         viratanandh19@gmail.com
+        </div>
+       </div>
+       <div class="contact-item">
+        <div class="contact-label">
+         📱 Phone
+        </div>
+        <div class="contact-value" id="contact-phone">
+         +91 88701 46574
+        </div>
+       </div>
+       <div class="contact-item">
+        <div class="contact-label">
+         📍 Location
+        </div>
+        <div class="contact-value">
+         Chennai, Tamil Nadu
+        </div>
+       </div>
+       <div class="contact-item">
+        <div class="contact-label">
+         🌐 Languages
+        </div>
+        <div class="contact-value">
+         English, Tamil (Fluent in both)
+        </div>
+       </div>
+       <div class="contact-item">
+        <div class="contact-label">
+         🎓 Teaching Modes
+        </div>
+        <div class="contact-value">
+         Online • Home Tuition • Hybrid • Group Sessions
+        </div>
+       </div>
+       <div class="contact-item">
+        <div class="contact-label">
+         🕐 Availability - Hire Me
+        </div>
+        <div class="contact-value">
+        </div>
+       </div>
+      </div>
+      <div>
+       <form id="contact-form" class="contact-form">
+        <div class="form-group">
+         <label for="name">Your Name</label>
+         <input type="text" id="name" class="form-input" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+         <label for="email">Email Address</label>
+         <input type="email" id="email" class="form-input" placeholder="john@example.com" required>
+        </div>
+        <div class="form-group">
+         <label for="subject">Subject Interest</label>
+         <select id="subject" class="form-input" required>
+          <option value="">Select a subject</option>
+          <option value="physics">Physics Tutoring</option>
+          <option value="math">Mathematics Tutoring</option>
+          <option value="science">Science Tutoring</option>
+          <option value="neet">NEET/JEE Preparation</option>
+          <option value="board">Board Exam Preparation</option>
+          <option value="other">Other Inquiry</option>
+         </select>
+        </div>
+        <div class="form-group">
+         <label for="message">Message</label>
+         <textarea id="message" class="form-input" placeholder="Tell me about your learning goals..." rows="4" required></textarea>
+        </div><br>
+        <button type="submit" class="submit-btn">Send Message</button>
+       </form>
+       <div id="success-message" class="success-message">
+        <div style="font-size: 2rem; margin-bottom: 1rem;">
+         ✅
+        </div>
+        <h3>Message Sent!</h3>
+        <p>Thank you for reaching out. I'll get back to you within 24 hours.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   
+   <!-- Footer -->
+   <footer>
+    <p>© 2024 Anandh Kumar R. All rights reserved. Empowering minds through research-based physics education.</p>
+   </footer>
+  </div>
+  
+  <!-- Hidden Resume PDF Section -->
+  <div id="resume-pdf" style="display: none;">
+   <!-- Upload your PDF here or link to it -->
+   <!-- Example: <iframe src="Resume_2026.pdf" width="100%" height="600px"></iframe> -->
+  </div>
+  
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      tutor_name: 'Anandh Kumar R',
+      tutor_title: 'M.Sc Physics, B.Sc Physics, B.Ed, TRB Qualified',
+      hero_tagline: 'Passionate Physics educator with strong academic background and research experience. Proficient in using modern teaching tools including MATLAB for scientific demonstrations. Dedicated to making complex physics concepts accessible through research-based teaching methodologies.',
+      about_text: 'As an educator with strong research background and passion for Physics, I believe in making science accessible and exciting for every student. My approach combines academic rigor with innovative teaching methods, ensuring that students not only understand concepts but also develop a genuine interest in the subject. With my TRB qualification and M.Sc in Physics, I bring both theoretical knowledge and practical teaching experience to create an effective learning environment.',
+      contact_email: 'viratanandh19@gmail.com',
+      contact_phone: '+91 88701 46574',
+      location_info: 'Chennai, Tamil Nadu',
+      boards_offered: 'CBSE • State Board • ICSE'
+    };
+
+    // Subject icons data - Physics, Chemistry, Mathematics
+    const subjectIcons = ['🔬', '🧪', '🧮', '⚛️', '📐', '⚡', '🌊', '🔭', '💡', '📊'];
+    const subjectNames = ['Physics', 'Chemistry', 'Mathematics', 'Quantum Physics', 'Geometry', 'Electricity', 'Wave Theory', 'Optics', 'Light Theory', 'Data Analysis'];
+
+    // Create floating subject icons overlay
+    function createSubjectIcons() {
+      const overlay = document.getElementById('subject-overlay');
+      overlay.innerHTML = ''; // Clear existing icons
+      
+      // Create 15 icons for good coverage
+      for (let i = 0; i < 15; i++) {
+        const iconDiv = document.createElement('div');
+        iconDiv.className = 'subject-icon-overlay';
+        
+        // Random icon from the list
+        const iconIndex = Math.floor(Math.random() * subjectIcons.length);
+        iconDiv.textContent = subjectIcons[iconIndex];
+        iconDiv.title = subjectNames[iconIndex];
+        
+        // Random animation delay
+        iconDiv.style.animationDelay = `${Math.random() * 8}s`;
+        
+        // Random position
+        const top = 5 + Math.random() * 90; // 5% to 95%
+        const left = 5 + Math.random() * 90; // 5% to 95%
+        iconDiv.style.top = `${top}%`;
+        iconDiv.style.left = `${left}%`;
+        
+        // Random size variation
+        const size = 1.5 + Math.random() * 1.5;
+        iconDiv.style.fontSize = `${size}rem`;
+        
+        // Random opacity
+        const opacity = 0.05 + Math.random() * 0.15;
+        iconDiv.style.opacity = opacity;
+        
+        overlay.appendChild(iconDiv);
+      }
+    }
+
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuToggle = document.querySelector('.menu-toggle');
+      
+      if (mobileMenu.classList.contains('active')) {
+        mobileMenu.classList.remove('active');
+        menuToggle.textContent = '☰';
+      } else {
+        mobileMenu.classList.add('active');
+        menuToggle.textContent = '✕';
+      }
+    }
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(event) {
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuToggle = document.querySelector('.menu-toggle');
+      
+      if (mobileMenu.classList.contains('active') && 
+          !mobileMenu.contains(event.target) && 
+          !menuToggle.contains(event.target)) {
+        mobileMenu.classList.remove('active');
+        menuToggle.textContent = '☰';
+      }
+    });
+
+    // Enhanced scroll effects
+    function handleScroll() {
+      const navbar = document.querySelector('.navbar');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuToggle = document.querySelector('.menu-toggle');
+      
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+      
+      // Close mobile menu on scroll
+      if (mobileMenu.classList.contains('active')) {
+        mobileMenu.classList.remove('active');
+        menuToggle.textContent = '☰';
+      }
+    }
+
+    // Form submission
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      this.style.display = 'none';
+      document.getElementById('success-message').classList.add('show');
+      
+      setTimeout(() => {
+        this.style.display = 'block';
+        document.getElementById('success-message').classList.remove('show');
+        this.reset();
+      }, 3000);
+    });
+
+    // View Resume Button Handler
+    document.getElementById('view-resume-btn').addEventListener('click', function(e) {
+      e.preventDefault();
+      window.open('Resume_2026.pdf', '_blank');
+    });
+
+    // Scroll to section function
+    function scrollToSection(sectionId) {
+      const targetSection = document.getElementById(sectionId);
+      if (targetSection) {
+        window.scrollTo({
+          top: targetSection.offsetTop - 80,
+          behavior: 'smooth'
+        });
+      }
+      
+      // Close mobile menu if open
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuToggle = document.querySelector('.menu-toggle');
+      if (mobileMenu.classList.contains('active')) {
+        mobileMenu.classList.remove('active');
+        menuToggle.textContent = '☰';
+      }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      // Create subject icons overlay
+      createSubjectIcons();
+      
+      // Initialize scroll handling
+      window.addEventListener('scroll', handleScroll);
+      handleScroll(); // Run once on load
+      
+      // Randomize icon positions every 30 seconds
+      setInterval(() => {
+        const icons = document.querySelectorAll('.subject-icon-overlay');
+        icons.forEach(icon => {
+          const top = 5 + Math.random() * 90;
+          const left = 5 + Math.random() * 90;
+          icon.style.top = `${top}%`;
+          icon.style.left = `${left}%`;
+          icon.style.animationDelay = `${Math.random() * 8}s`;
+        });
+      }, 30000);
+      
+      // Close mobile menu on ESC key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          const mobileMenu = document.getElementById('mobile-menu');
+          const menuToggle = document.querySelector('.menu-toggle');
+          if (mobileMenu.classList.contains('active')) {
+            mobileMenu.classList.remove('active');
+            menuToggle.textContent = '☰';
+          }
+        }
+      });
+    });
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig: defaultConfig,
+        
+        onConfigChange: async (config) => {
+          document.getElementById('hero-name').textContent = config.tutor_name || defaultConfig.tutor_name;
+          document.getElementById('nav-name').textContent = (config.tutor_name || defaultConfig.tutor_name).split(' ')[0];
+          document.getElementById('hero-title').textContent = config.tutor_title || defaultConfig.tutor_title;
+          document.getElementById('hero-tagline').textContent = config.hero_tagline || defaultConfig.hero_tagline;
+          document.getElementById('about-text').textContent = config.about_text || defaultConfig.about_text;
+          document.getElementById('contact-email').textContent = config.contact_email || defaultConfig.contact_email;
+          document.getElementById('contact-phone').textContent = config.contact_phone || defaultConfig.contact_phone;
+          document.getElementById('location-info').textContent = config.location_info || defaultConfig.location_info;
+          document.getElementById('boards-offered').textContent = config.boards_offered || defaultConfig.boards_offered;
+        },
+        
+        mapToCapabilities: (config) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        
+        mapToEditPanelValues: (config) => new Map([
+          ['tutor_name', config.tutor_name || defaultConfig.tutor_name],
+          ['tutor_title', config.tutor_title || defaultConfig.tutor_title],
+          ['hero_tagline', config.hero_tagline || defaultConfig.hero_tagline],
+          ['about_text', config.about_text || defaultConfig.about_text],
+          ['contact_email', config.contact_email || defaultConfig.contact_email],
+          ['contact_phone', config.contact_phone || defaultConfig.contact_phone],
+          ['location_info', config.location_info || defaultConfig.location_info],
+          ['boards_offered', config.boards_offered || defaultConfig.boards_offered]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c97aa7694587ffe',t:'MTc3MDM0OTY0My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
